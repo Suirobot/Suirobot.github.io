@@ -12,9 +12,10 @@
 <meta property="og:image" content="https://suirobot.github.io/banner-asli.png">
 <link rel="icon" href="logo.png">
 <style>
+  *{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1)}
   * { margin:0; padding:0; box-sizing:border-box; }
   body { background:#0a0a0c; color:#f2ead8; font-family:Georgia,'Times New Roman',serif; text-align:center; }
-  .hero-cover { width:100%; height:auto; display:block; }
+  .hero-cover { width:100%; height:auto; aspect-ratio:3493/1973; display:block; }
   .logo { width:150px; height:150px; border-radius:50%; border:3px solid #c9a227; margin-top:-75px; background:#000; position:relative; }
   h1 { color:#e8c766; font-size:2.4rem; letter-spacing:2px; margin:14px 16px 4px; }
   .tagline { color:#e5484d; font-size:1.05rem; margin-bottom:14px; }
@@ -25,16 +26,18 @@
   .stat span { font-size:.85rem; color:#bdb49e; }
   h2 { color:#e8c766; letter-spacing:1px; margin:26px 0 14px; font-size:1.4rem; }
   .links { max-width:440px; margin:0 auto; padding:0 20px; display:flex; flex-direction:column; gap:10px; }
-  .links a { display:block; padding:13px; border:1px solid #c9a227; border-radius:10px; color:#f2ead8; text-decoration:none; background:#121216; font-size:1.05rem; }
-  .links a:hover { background:#1d1d12; }
+  .links a { display:block; padding:13px; border:1px solid rgba(201,162,39,.55); box-shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.28); border-radius:10px; color:#f2ead8; text-decoration:none; background:#121216; font-size:1.05rem; transition:transform 160ms var(--ease-out),background-color 180ms var(--ease-out),border-color 180ms var(--ease-out); }
+  .links a:active { transform:scale(0.98); }
+  @media (hover:hover) and (pointer:fine){ .links a:hover { background:#1d1d12; border-color:#c9a227; transform:translateY(-2px); } .card:hover { transform:translateY(-3px); border-color:rgba(201,162,39,.65); } }
   .series { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; padding:0 16px; max-width:900px; margin:0 auto; }
-  .card { border:1px solid #5a4a1a; border-radius:10px; background:#121216; padding:16px; width:260px; }
+  .card { border:1px solid rgba(201,162,39,.2); box-shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.28); border-radius:10px; background:#121216; padding:16px; width:260px; transition:transform 200ms var(--ease-out),border-color 200ms var(--ease-out); }
   .card h3 { color:#e5484d; margin-bottom:8px; font-size:1.05rem; }
   .card p { font-size:.92rem; line-height:1.55; color:#d8d2c2; }
   .videos { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; padding:0 16px; }
   .videos iframe { width:340px; max-width:92vw; height:200px; border:1px solid #5a4a1a; border-radius:10px; }
   footer { margin:34px 0 26px; color:#8f887a; font-size:.85rem; line-height:1.7; padding:0 16px; }
   footer a { color:#e8c766; }
+  @media (prefers-reduced-motion:reduce){ .links a:active,.links a:hover,.card:hover{transform:none} }
 </style>
 </head>
 <body>
